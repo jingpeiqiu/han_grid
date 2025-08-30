@@ -88,6 +88,19 @@ header p {
     transition: border-color 0.2s ease;
 }
 
+/* 字体预览 */
+.font-preview {
+    font-size: 1.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #ddd;
+    border-radius: 0.3rem;
+    background: #f9f9f9;
+    min-width: 2rem;
+    text-align: center;
+    display: inline-block;
+    font-family: "Kaiti SC", serif;
+}
+
 /* 汉字输入框 - 更宽，到达右边界，单独占一行 */
 .input-group:nth-child(4) {
     grid-column: 1 / -1;  /* 跨越所有列，单独占一行 */
@@ -152,6 +165,61 @@ header p {
     font-weight: 700;
     color: #667eea;
     font-size: 1.1rem;
+}
+
+/* 字体测试面板 */
+.font-test-panel {
+    background: white;
+    padding: 0.95rem;
+    border: 1px solid #ddd;
+    margin-bottom: 0.6rem;
+}
+
+.font-test-panel h4 {
+    margin-bottom: 0.6rem;
+    color: #333;
+    font-size: 1rem;
+}
+
+.system-info {
+    margin-bottom: 0.8rem;
+    padding: 0.5rem;
+    background: #f0f8ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 0.3rem;
+    font-size: 0.85rem;
+    color: #0066cc;
+}
+
+.font-test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.6rem;
+}
+
+.font-test-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.6rem;
+    border: 1px solid #eee;
+    border-radius: 0.3rem;
+    background: #fafafa;
+}
+
+.font-name {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: bold;
+}
+
+.font-sample {
+    font-size: 1.5rem;
+    color: #333;
+    text-align: center;
+    padding: 0.3rem;
+    background: white;
+    border-radius: 0.2rem;
 }
 
 .preview-container {

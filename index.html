@@ -28,12 +28,15 @@
             <div class="input-group">
                 <label for="fontFamily">字体：</label>
                 <select id="fontFamily">
-                    <option value="楷体">楷体</option>
-                    <option value="宋体">宋体</option>
-                    <option value="黑体">黑体</option>
-                    <option value="微软雅黑">微软雅黑</option>
-                    <option value="苹方">苹方</option>
+                    <option value="Kaiti SC">楷体 (Kaiti SC)</option>
+                    <option value="Songti SC">宋体 (Songti SC)</option>
+                    <option value="Heiti SC">黑体 (Heiti SC)</option>
+                    <option value="PingFang SC">苹方 (PingFang SC)</option>
+                    <option value="Xingkai SC">行楷 (Xingkai SC)</option>
+                    <option value="serif">衬线字体</option>
+                    <option value="sans-serif">无衬线字体</option>
                 </select>
+                <span id="fontPreview" class="font-preview">楷</span>
             </div>
 
             <div class="input-group">
@@ -60,6 +63,35 @@
             <div class="info-item">
                 <span class="label">实际田字格尺寸：</span>
                 <span id="actualGridSize" class="value">-</span>
+            </div>
+        </div>
+
+        <div class="font-test-panel">
+            <h4>字体测试 (跨平台兼容)</h4>
+            <div class="system-info">
+                <span id="systemInfo">检测系统字体支持...</span>
+            </div>
+            <div class="font-test-grid">
+                <div class="font-test-item">
+                    <span class="font-name">楷体</span>
+                    <span class="font-sample" style="font-family: 'Kaiti SC', 'Kaiti TC', '楷体', '楷體', 'SimKai', serif">永字八法</span>
+                </div>
+                <div class="font-test-item">
+                    <span class="font-name">宋体</span>
+                    <span class="font-sample" style="font-family: 'Songti SC', 'Songti TC', '宋体', '宋體', 'SimSun', serif">永字八法</span>
+                </div>
+                <div class="font-test-item">
+                    <span class="font-name">黑体</span>
+                    <span class="font-sample" style="font-family: 'Heiti SC', 'Heiti TC', '黑体', '黑體', 'SimHei', sans-serif">永字八法</span>
+                </div>
+                <div class="font-test-item">
+                    <span class="font-name">苹方</span>
+                    <span class="font-sample" style="font-family: 'PingFang SC', 'PingFang TC', '苹方', '蘋方', 'Microsoft YaHei', '微软雅黑', sans-serif">永字八法</span>
+                </div>
+                <div class="font-test-item">
+                    <span class="font-name">行楷</span>
+                    <span class="font-sample" style="font-family: 'Xingkai SC', '行楷', serif">永字八法</span>
+                </div>
             </div>
         </div>
 

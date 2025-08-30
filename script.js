@@ -14,6 +14,8 @@ class TianZiGeGenerator {
     init() {
         this.bindEvents();
         this.updateInfo();
+        this.updateFontPreview();
+        this.detectSystemFonts();
     }
 
     bindEvents() {
@@ -38,6 +40,11 @@ class TianZiGeGenerator {
         // 绑定输入框变化事件
         document.getElementById('columns').addEventListener('input', () => {
             this.updateInfo();
+        });
+
+        // 绑定字体选择变化事件
+        document.getElementById('fontFamily').addEventListener('change', () => {
+            this.updateFontPreview();
         });
 
         // 绑定下载按钮事件
@@ -73,12 +80,120 @@ class TianZiGeGenerator {
         document.getElementById('actualGridSize').textContent = `${actualGridSize.toFixed(1)}mm`;
     }
 
+    // 更新字体预览
+    updateFontPreview() {
+        const fontFamily = document.getElementById('fontFamily').value;
+        const preview = document.getElementById('fontPreview');
+        
+        // 获取跨平台字体堆栈
+        const fontStack = this.getFontStack(fontFamily);
+        
+        // 更新预览文字的字体
+        preview.style.fontFamily = fontStack;
+        
+        // 根据字体选择不同的预览字符
+        const previewChars = {
+            'Kaiti SC': '楷',
+            'Songti SC': '宋',
+            'Heiti SC': '黑',
+            'PingFang SC': '苹',
+            'Xingkai SC': '行',
+            'serif': '衬',
+            'sans-serif': '无'
+        };
+        
+        preview.textContent = previewChars[fontFamily] || '字';
+        
+        // 调试信息：测试字体是否可用
+        console.log(`字体预览更新: ${fontFamily}`);
+        console.log(`字体堆栈: ${fontStack}`);
+        
+        // 测试字体是否真正可用
+        const testElement = document.createElement('div');
+        testElement.style.fontFamily = fontStack;
+        testElement.style.position = 'absolute';
+        testElement.style.visibility = 'hidden';
+        testElement.textContent = '测试文字';
+        document.body.appendChild(testElement);
+        
+        const computedFont = window.getComputedStyle(testElement).fontFamily;
+        console.log(`实际应用的字体: ${computedFont}`);
+        
+        document.body.removeChild(testElement);
+    }
+
+    // 获取跨平台字体堆栈
+    getFontStack(fontType) {
+        const fontStacks = {
+            'Kaiti SC': '"Kaiti SC", "Kaiti TC", "楷体", "楷體", "SimKai", "serif"',
+            'Songti SC': '"Songti SC", "Songti TC", "宋体", "宋體", "SimSun", "serif"',
+            'Heiti SC': '"Heiti SC", "Heiti TC", "黑体", "黑體", "SimHei", "sans-serif"',
+            'PingFang SC': '"PingFang SC", "PingFang TC", "苹方", "蘋方", "Microsoft YaHei", "微软雅黑", "sans-serif"',
+            'Xingkai SC': '"Xingkai SC", "行楷", "serif"',
+            'serif': 'serif',
+            'sans-serif': 'sans-serif'
+        };
+        
+        return fontStacks[fontType] || fontType;
+    }
+
+    // 检测系统字体支持
+    detectSystemFonts() {
+        const systemInfo = document.getElementById('systemInfo');
+        const testFonts = [
+            'Kaiti SC', 'Songti SC', 'Heiti SC', 'PingFang SC', 'Xingkai SC',
+            'SimKai', 'SimSun', 'SimHei', 'Microsoft YaHei'
+        ];
+        
+        let availableFonts = [];
+        let systemType = '未知';
+        
+        // 检测操作系统
+        if (navigator.platform.indexOf('Mac') !== -1) {
+            systemType = 'macOS';
+        } else if (navigator.platform.indexOf('Win') !== -1) {
+            systemType = 'Windows';
+        } else if (navigator.platform.indexOf('Linux') !== -1) {
+            systemType = 'Linux';
+        }
+        
+        // 检测字体可用性
+        testFonts.forEach(font => {
+            const testElement = document.createElement('div');
+            testElement.style.fontFamily = `"${font}"`;
+            testElement.style.position = 'absolute';
+            testElement.style.visibility = 'hidden';
+            testElement.textContent = '测试文字';
+            document.body.appendChild(testElement);
+            
+            const computedFont = window.getComputedStyle(testElement).fontFamily;
+            if (computedFont.includes(font)) {
+                availableFonts.push(font);
+            }
+            
+            document.body.removeChild(testElement);
+        });
+        
+        // 更新系统信息显示
+        systemInfo.innerHTML = `
+            <strong>系统:</strong> ${systemType} | 
+            <strong>可用字体:</strong> ${availableFonts.length} 个 | 
+            <strong>字体列表:</strong> ${availableFonts.join(', ')}
+        `;
+        
+        console.log(`系统检测: ${systemType}`);
+        console.log(`可用字体: ${availableFonts.join(', ')}`);
+    }
+
     // 生成田字格
     generateGrid() {
         const columns = parseInt(document.getElementById('columns').value) || 4;
         const title = document.getElementById('title').value || '田字格练习';
         const characters = document.getElementById('characters').value || '';
-        const fontFamily = document.getElementById('fontFamily').value || '楷体';
+        const fontFamily = document.getElementById('fontFamily').value || 'Kaiti SC';
+        
+        // 调试信息：显示选择的字体
+        console.log('选择的字体:', fontFamily);
         
         // 计算尺寸（考虑页边距）
         const availableWidth = this.A4_WIDTH - (2 * this.MARGIN_HORIZONTAL);
@@ -191,9 +306,13 @@ class TianZiGeGenerator {
                         charElement.setAttribute('text-anchor', 'middle');
                         charElement.setAttribute('dominant-baseline', 'middle');
                         charElement.setAttribute('font-size', Math.floor(gridSize * 0.6));  // 字体大小为田字格的60%
-                        charElement.setAttribute('font-family', fontFamily);
+                        charElement.setAttribute('font-family', this.getFontStack(fontFamily));
                         charElement.setAttribute('fill', '#333');
                         charElement.textContent = char;
+                        
+                        // 调试信息：显示应用的字体
+                        console.log(`田字格 [${row},${col}] 应用字体:`, fontFamily);
+                        
                         svg.appendChild(charElement);
                     }
                 }
